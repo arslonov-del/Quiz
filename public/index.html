@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizAI — Hujjatingizdan Test Yarating</title>
+  <meta name="description" content="PDF, DOCX yoki matn fayllaringizdan sun'iy intellekt yordamida avtomatik test savollari yarating. Bilimlaringizni sinab ko'ring." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ─── Background Orbs ──────────────────────────────────────────────────────── -->
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- ─── Header ──────────────────────────────────────────────────────────────── -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" stroke="url(#g1)" stroke-width="2"/>
+          <path d="M12 20 L17 25 L28 14" stroke="url(#g2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="20" r="4" fill="url(#g3)" opacity="0.3"/>
+          <defs>
+            <linearGradient id="g1" x1="2" y1="2" x2="38" y2="38">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#a855f7"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="12" y1="14" x2="28" y2="25">
+              <stop offset="0%" stop-color="#818cf8"/>
+              <stop offset="100%" stop-color="#c084fc"/>
+            </linearGradient>
+            <linearGradient id="g3" x1="16" y1="16" x2="24" y2="24">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="logo-text">QuizAI</span>
+    </div>
+    <nav class="header-badges">
+      <span class="badge badge-free">Bepul</span>
+      <span class="badge badge-ai">AI Powered</span>
+    </nav>
+  </div>
+</header>
+
+<!-- ─── Main App ─────────────────────────────────────────────────────────────── -->
+<main class="main" id="main-content">
+
+  <!-- ====== STEP 1: Upload ====================================================== -->
+  <section class="step" id="step-upload" data-step="1">
+    <div class="step-content">
+      <div class="hero-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        Sun'iy intellekt bilan ishlash tayyor
+      </div>
+
+      <h1 class="hero-title">
+        Hujjatingizdan<br />
+        <span class="gradient-text">AI Test</span> yarating
+      </h1>
+      <p class="hero-sub">
+        PDF, DOCX, TXT yoki Markdown fayllaringizni yuklang —
+        biz bir necha soniyada professional test savollarini tayyorlaymiz.
+      </p>
+
+      <!-- Drop Zone -->
+      <div
+        class="dropzone"
+        id="dropzone"
+        role="button"
+        tabindex="0"
+        aria-label="Fayl yuklash maydoni. Faylni shu yerga tashlang yoki tugmani bosing"
+        aria-describedby="dropzone-hint"
+      >
+        <div class="dropzone-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="12" width="48" height="40" rx="6" stroke="currentColor" stroke-width="2"/>
+            <path d="M22 32 L32 22 L42 32" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 22 L32 44" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20 52 L44 52" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="dropzone-text">
+          <p class="dropzone-primary">Faylni bu yerga tashlang</p>
+          <p class="dropzone-secondary">yoki</p>
+          <label class="btn btn-primary btn-sm" for="file-input" id="file-label">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.25 13.25a.75.75 0 001.5 0V4.636l2.955 3.129a.75.75 0 001.09-1.03l-4.25-4.5a.75.75 0 00-1.09 0l-4.25 4.5a.75.75 0 101.09 1.03L9.25 4.636v8.614z"/><path d="M3.5 12.75a.75.75 0 00-1.5 0v2.5A2.75 2.75 0 004.75 18h10.5A2.75 2.75 0 0018 15.25v-2.5a.75.75 0 00-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5z"/></svg>
+            Fayl tanlash
+          </label>
+          <input type="file" id="file-input" accept=".pdf,.docx,.txt,.md" aria-hidden="true" tabindex="-1" />
+        </div>
+        <p class="dropzone-hint" id="dropzone-hint">
+          .PDF &nbsp;·&nbsp; .DOCX &nbsp;·&nbsp; .XLSX &nbsp;·&nbsp; .TXT &nbsp;·&nbsp; Maks: 10MB
+        </p>
+
+        <!-- Drag overlay -->
+        <div class="dropzone-overlay" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M24 8 L24 32M12 20 L24 8 L36 20" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Tashlab yuboring!</span>
+        </div>
+      </div>
+
+      <!-- Security Note -->
+      <div class="security-note" role="note">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 1.5a.5.5 0 01.5.5v4.5H13a.5.5 0 010 1H8.5V12a.5.5 0 01-1 0V7.5H3a.5.5 0 010-1h4.5V2a.5.5 0 01.5-.5z" clip-rule="evenodd"/><path fill-rule="evenodd" d="M8 14.5A6.5 6.5 0 108 1.5a6.5 6.5 0 000 13zm0 1.5A8 8 0 108 0a8 8 0 000 16z" clip-rule="evenodd"/></svg>
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" style="width:14px;height:14px;flex-shrink:0"><path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd"/></svg>
+        Maxfiy yoki shaxsiy ma'lumotlar yuklash tavsiya etilmaydi. Fayllar serverda saqlanmaydi.
+      </div>
+
+      <!-- Error Message -->
+      <div class="error-toast" id="upload-error" role="alert" aria-live="assertive" hidden>
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg>
+        <span id="error-text"></span>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row" aria-label="Platform statistikasi">
+        <div class="stat-item">
+          <span class="stat-num">10K+</span>
+          <span class="stat-label">Test yaratildi</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Fayl formati</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
+          <span class="stat-num">~30s</span>
+          <span class="stat-label">Yaratish vaqti</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== STEP 2: Processing ================================================== -->
+  <section class="step" id="step-processing" data-step="2" hidden>
+    <div class="step-content step-content--center">
+      <div class="processing-card">
+        <div class="processing-animation" aria-hidden="true">
+          <div class="orbit">
+            <div class="orbit-ring ring-1"></div>
+            <div class="orbit-ring ring-2"></div>
+            <div class="orbit-ring ring-3"></div>
+            <div class="orbit-core">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M8 16 L13 21 L24 10" stroke="url(#pg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="pg" x1="8" y1="10" x2="24" y2="21"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="processing-info">
+          <h2 class="processing-title">Hujjat tahlil qilinmoqda...</h2>
+          <p class="processing-sub" id="processing-status">Fayl o'qilmoqda</p>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Yuklash jarayoni" id="progress-bar-wrapper">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="progress-pct" id="progress-pct" aria-live="polite">0%</p>
+
+        <div class="processing-steps" aria-label="Jarayon bosqichlari">
+          <div class="proc-step" id="proc-step-1">
+            <span class="proc-dot"></span>
+            <span>Fayl qabul qilindi</span>
+          </div>
+          <div class="proc-step" id="proc-step-2">
+            <span class="proc-dot"></span>
+            <span>Matn ajratilmoqda</span>
+          </div>
+          <div class="proc-step" id="proc-step-3">
+            <span class="proc-dot"></span>
+            <span>AI tahlil qilmoqda</span>
+          </div>
+          <div class="proc-step" id="proc-step-4">
+            <span class="proc-dot"></span>
+            <span>Savollar tayyorlanmoqda</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== STEP 3: Config ====================================================== -->
+  <section class="step" id="step-config" data-step="3" hidden>
+    <div class="step-content step-content--center">
+      <div class="config-card">
+        <div class="config-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="22" stroke="url(#cg)" stroke-width="2"/>
+            <path d="M16 24h16M24 16v16" stroke="url(#cg2)" stroke-width="2.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="cg" x1="2" y1="2" x2="46" y2="46"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+              <linearGradient id="cg2" x1="16" y1="16" x2="32" y2="32"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <h2 class="config-title">Test sozlamalari</h2>
+        <p class="config-sub">
+          Hujjat muvaffaqiyatli tahlil qilindi.
+          Nechta savol yaratilishini tanlang.
+        </p>
+
+        <div class="file-preview" id="file-preview">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/></svg>
+          <div class="file-preview-info">
+            <span class="file-name" id="file-name-display">hujjat.pdf</span>
+            <span class="file-meta" id="file-meta-display">12,450 belgi tahlil qilindi</span>
+          </div>
+          <span class="file-ready-badge">✓ Tayyor</span>
+        </div>
+
+        <div class="question-count-section">
+          <label class="count-label" id="count-label">Savol soni:</label>
+          <div class="count-chips" role="radiogroup" aria-labelledby="count-label">
+            <button class="chip" data-count="5" role="radio" aria-checked="false">5</button>
+            <button class="chip chip--active" data-count="10" role="radio" aria-checked="true">10</button>
+            <button class="chip" data-count="15" role="radio" aria-checked="false">15</button>
+            <button class="chip" data-count="20" role="radio" aria-checked="false">20</button>
+            <button class="chip" data-count="30" role="radio" aria-checked="false">30</button>
+          </div>
+
+          <div class="custom-count-wrap">
+            <label for="custom-count" class="sr-only">Maxsus son kiriting</label>
+            <input
+              type="number"
+              id="custom-count"
+              class="custom-count-input"
+              min="5" max="30"
+              placeholder="Yoki 5–30 oralig'ida kiriting..."
+              aria-label="Maxsus savol soni"
+            />
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="setting-group">
+            <label class="count-label" id="type-label">Savol turi:</label>
+            <div class="count-chips" id="type-chips" role="radiogroup" aria-labelledby="type-label">
+              <button class="chip chip--active" data-type="multiple_choice" role="radio" aria-checked="true">Variantli (A,B,C,D)</button>
+              <button class="chip" data-type="true_false" role="radio" aria-checked="false">To'g'ri / Noto'g'ri</button>
+              <button class="chip" data-type="short_answer" role="radio" aria-checked="false">Qisqa javob</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="count-label" id="diff-label">Qiyinchilik darajasi:</label>
+            <div class="count-chips diff-chips" id="diff-chips" role="radiogroup" aria-labelledby="diff-label">
+              <button class="chip diff-easy" data-diff="easy" role="radio" aria-checked="false">Oson</button>
+              <button class="chip diff-medium chip--active" data-diff="medium" role="radio" aria-checked="true">O'rtacha</button>
+              <button class="chip diff-hard" data-diff="hard" role="radio" aria-checked="false">Qiyin</button>
+            </div>
+          </div>
+          
+          <div class="setting-group timer-setting">
+            <div class="timer-toggle-row">
+              <label class="count-label" for="timer-toggle" style="margin-bottom:0;">Vaqt cheklovi (Taymer):</label>
+              <label class="switch">
+                <input type="checkbox" id="timer-toggle">
+                <span class="slider round"></span>
+              </label>
+            </div>
+            <div class="timer-options" id="timer-options" hidden>
+              <div class="count-chips timer-chips" id="timer-chips" role="radiogroup" aria-label="Taymer daqiqasi">
+                <button class="chip" data-time="5" role="radio" aria-checked="false">5 daq</button>
+                <button class="chip chip--active" data-time="10" role="radio" aria-checked="true">10 daq</button>
+                <button class="chip" data-time="15" role="radio" aria-checked="false">15 daq</button>
+                <button class="chip" data-time="30" role="radio" aria-checked="false">30 daq</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-full" id="start-quiz-btn" aria-label="Testni boshlash">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2 10a8 8 0 1116 0 8 8 0 01-16 0zm6.39-2.908a.75.75 0 01.766.027l3.5 2.25a.75.75 0 010 1.262l-3.5 2.25A.75.75 0 018 12.25v-4.5a.75.75 0 01.39-.658z" clip-rule="evenodd"/></svg>
+          Testni boshlash
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== STEP 4: Quiz ======================================================== -->
+  <section class="step" id="step-quiz" data-step="4" hidden>
+    <div class="step-content">
+
+      <!-- Quiz Header -->
+      <div class="quiz-header">
+        <div class="quiz-progress-info">
+          <span class="quiz-label">Savol</span>
+          <span class="quiz-counter" id="quiz-counter" aria-live="polite">1 / 10</span>
+        </div>
+        
+        <div class="quiz-timer" id="quiz-timer" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span id="timer-display">10:00</span>
+        </div>
+
+        <div class="quiz-score-info">
+          <span class="score-item score-correct" id="score-correct" aria-label="To'g'ri javoblar">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.416 3.376a.75.75 0 010 1.06l-5.5 5.5a.75.75 0 01-1.06 0l-2.5-2.5a.75.75 0 011.06-1.06L6.375 8.35l4.97-4.972a.75.75 0 011.07-.002z" clip-rule="evenodd"/></svg>
+            <span id="correct-count">0</span>
+          </span>
+          <span class="score-item score-wrong" id="score-wrong" aria-label="Noto'g'ri javoblar">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.28 4.22a.75.75 0 010 1.06L6.94 6.94l-1.66 1.66a.75.75 0 101.06 1.06L8 8.06l1.66 1.66a.75.75 0 101.06-1.06L9.06 7l1.66-1.66a.75.75 0 10-1.06-1.06L8 5.94 6.34 4.28a.75.75 0 00-1.06-.06z"/></svg>
+            <span id="wrong-count">0</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="quiz-progress-bar" role="progressbar" aria-label="Test jarayoni" id="quiz-progress-wrapper">
+        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="question-card" id="question-card">
+        <div class="question-number" id="question-number" aria-hidden="true">01</div>
+        <p class="question-text" id="question-text">Savol matni bu yerda ko'rinadi...</p>
+
+        <div class="options-grid" id="options-container" role="radiogroup" aria-labelledby="question-text">
+          <!-- Options injected by JS -->
+        </div>
+
+        <!-- Explanation -->
+        <div class="explanation-box" id="explanation-box" hidden role="status" aria-live="polite">
+          <div class="explanation-header">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z" clip-rule="evenodd"/></svg>
+            Izoh
+          </div>
+          <p id="explanation-text"></p>
+          <div class="source-ref-badge" id="source-ref" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            <span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" id="prev-btn" disabled aria-label="Oldingi savol">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clip-rule="evenodd"/></svg>
+          Oldingi
+        </button>
+        <button class="btn btn-primary" id="next-btn" disabled aria-label="Keyingi savol">
+          Keyingisi
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== STEP 5: Results ===================================================== -->
+  <section class="step" id="step-results" data-step="5" hidden>
+    <div class="step-content">
+
+      <div class="results-header">
+        <div class="results-trophy" aria-hidden="true" id="results-trophy">🏆</div>
+        <h2 class="results-title" id="results-title">Test yakunlandi!</h2>
+        <p class="results-sub" id="results-sub">Natijalaringiz tayyor</p>
+      </div>
+
+      <!-- Score Ring -->
+      <div class="score-ring-wrapper" aria-label="Umumiy natija">
+        <svg class="score-ring" viewBox="0 0 160 160" aria-hidden="true">
+          <circle class="ring-bg" cx="80" cy="80" r="68" />
+          <circle class="ring-progress" id="ring-progress" cx="80" cy="80" r="68" />
+        </svg>
+        <div class="score-ring-content">
+          <span class="score-pct" id="score-pct">0%</span>
+          <span class="score-pct-label">Natija</span>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="results-stats">
+        <div class="result-stat-card result-stat--correct">
+          <div class="rsc-icon" aria-hidden="true">✓</div>
+          <div class="rsc-val" id="res-correct">0</div>
+          <div class="rsc-label">To'g'ri</div>
+        </div>
+        <div class="result-stat-card result-stat--wrong">
+          <div class="rsc-icon" aria-hidden="true">✕</div>
+          <div class="rsc-val" id="res-wrong">0</div>
+          <div class="rsc-label">Noto'g'ri</div>
+        </div>
+        <div class="result-stat-card result-stat--total">
+          <div class="rsc-icon" aria-hidden="true">#</div>
+          <div class="rsc-val" id="res-total">0</div>
+          <div class="rsc-label">Jami savol</div>
+        </div>
+      </div>
+
+      <!-- Grade Badge -->
+      <div class="grade-badge" id="grade-badge" role="status" aria-live="polite">
+        <span id="grade-icon">⭐</span>
+        <span id="grade-text">Ajoyib natija!</span>
+      </div>
+
+      <!-- Answer Review -->
+      <div class="review-section">
+        <h3 class="review-title">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/><path fill-rule="evenodd" d="M.664 10.59a1.651 1.651 0 010-1.186A10.004 10.004 0 0110 3c4.257 0 7.893 2.66 9.336 6.41.147.381.146.804 0 1.186A10.004 10.004 0 0110 17c-4.257 0-7.893-2.66-9.336-6.41zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+          Javoblarni ko'rish
+        </h3>
+        <div class="review-list" id="review-list" role="list">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="results-actions">
+        <div class="export-actions">
+          <button class="btn btn-outline btn-export" id="export-pdf-btn" aria-label="PDF yuklab olish">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+            PDF
+          </button>
+          <button class="btn btn-outline btn-export" id="export-excel-btn" aria-label="Excel yuklab olish">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="17"></line><line x1="16" y1="13" x2="8" y2="17"></line></svg>
+            Excel
+          </button>
+        </div>
+        <div class="main-actions">
+          <button class="btn btn-outline" id="retry-btn" aria-label="Testni qayta yechish">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M15.312 11.424a5.5 5.5 0 01-9.201 2.466l-.312-.311h2.433a.75.75 0 000-1.5H3.989a.75.75 0 00-.75.75v4.242a.75.75 0 001.5 0v-2.43l.31.31a7 7 0 0011.712-3.138.75.75 0 00-1.449-.39zm1.23-3.723a.75.75 0 00.219-.53V2.929a.75.75 0 00-1.5 0V5.36l-.31-.31A7 7 0 003.239 8.188a.75.75 0 101.448.389A5.5 5.5 0 0113.89 6.11l.311.31h-2.432a.75.75 0 000 1.5h4.243a.75.75 0 00.53-.219z" clip-rule="evenodd"/></svg>
+            Qayta yechish
+          </button>
+          <button class="btn btn-primary" id="new-quiz-btn" aria-label="Yangi test yaratish">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z"/></svg>
+            Yangi test
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ─── Generating Overlay ───────────────────────────────────────────────────── -->
+<div class="gen-overlay" id="gen-overlay" hidden aria-hidden="true">
+  <div class="gen-overlay-inner">
+    <div class="gen-spinner" aria-hidden="true">
+      <div class="gen-ring"></div>
+    </div>
+    <p class="gen-text" id="gen-text">Savollar yaratilmoqda...</p>
+    <p class="gen-sub">Bu bir necha soniya vaqt olishi mumkin</p>
+  </div>
+</div>
+
+<!-- ─── Scripts ──────────────────────────────────────────────────────────────── -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
